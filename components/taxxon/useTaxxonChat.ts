@@ -7,6 +7,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { FeedbackReason, Intent, SessionStarted, TaxxonResponse } from "@/lib/taxxon/types";
+import { readMemoryConsent, writeMemoryConsent, type MemoryChoice } from "@/lib/taxxon/consent";
+import { clearTranscript, loadTranscript, saveTranscript } from "@/lib/taxxon/transcript-store";
 import { TaxxonRequestError, taxxon } from "./client";
 
 export const MAX_CHARS = 1000;
@@ -43,6 +45,58 @@ export function useTaxxonChat(active: boolean) {
   const [reviewCta, setReviewCta] = useState<string | null>(null);
   const [report, setReport] = useState<"closed" | "open" | "sent">("closed");
   const [announce, setAnnounce] = useState("");
+
+  // Remembering the conversation across reloads is optional "Functional &
+  // Preferences" behaviour under the Group Cookie Consent Standard: opt-in,
+  // deny-by-default, remembered, withdrawable, and cleared on withdrawal. The
+  // essential chat never depends on it.
+  const [memory, setMemory] = useState<MemoryChoice>("unset");
+  const granted = memory === "granted";
+  const hydrated = useRef(false);
+
+  // Resolve the stored choice once on mount. Deny-by-default ("unset") until
+  // then, so nothing is read or written before the choice is known.
+  useEffect(() => {
+    let live = true;
+    Promise.resolve(readMemoryConsent()).then((choice) => {
+      if (live) setMemory(choice);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  // Hydrate the remembered transcript only once consent is granted.
+  useEffect(() => {
+    if (hydrated.current || !granted) return;
+    hydrated.current = true;
+    let live = true;
+    Promise.resolve(loadTranscript()).then((saved) => {
+      if (live && saved && saved.length > 0) setItems((cur) => (cur.length > 0 ? cur : saved));
+    });
+    return () => {
+      live = false;
+    };
+  }, [granted]);
+
+  // Persist while granted; clear immediately when not (withdrawal enforcement).
+  useEffect(() => {
+    if (!granted) {
+      clearTranscript();
+      return;
+    }
+    if (hydrated.current) saveTranscript(items);
+  }, [granted, items]);
+
+  /** Record the visitor's conversation-memory choice (true = remember). */
+  const chooseMemory = useCallback((on: boolean) => {
+    writeMemoryConsent(on ? "granted" : "declined");
+    if (!on) {
+      hydrated.current = false;
+      clearTranscript();
+    }
+    setMemory(on ? "granted" : "declined");
+  }, []);
 
   const startSession = useCallback(async (): Promise<SessionStarted | null> => {
     setState("starting");
@@ -163,6 +217,7 @@ export function useTaxxonChat(active: boolean) {
     setReport("closed");
     setReviewCta(null);
     setSession(null);
+    clearTranscript(); // a new chat leaves no remembered history behind
     await startSession();
   }, [startSession]);
 
@@ -200,6 +255,8 @@ export function useTaxxonChat(active: boolean) {
     cancel,
     newChat,
     sendReport,
+    memory,
+    chooseMemory,
   };
 }
 
