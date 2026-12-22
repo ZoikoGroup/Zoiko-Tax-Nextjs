@@ -83,7 +83,7 @@ const chip = `min-h-11 rounded-full border border-taxxon-aubergine/30 bg-white p
 
 export default function IntelligenceAssistant() {
   const chat = useTaxxonChat(true);
-  const { session, state, items, draft, setDraft, pending, announce, lastResponse, reviewCta, setReviewCta, report, setReport, startSession, send, newChat, sendReport } = chat;
+  const { session, state, items, draft, setDraft, pending, announce, lastResponse, reviewCta, setReviewCta, report, setReport, startSession, send, newChat, sendReport, memory, chooseMemory } = chat;
   const [topic, setTopic] = useState<string | null>(null);
   const [notice, setNotice] = useState(false);
   const transcript = useRef<HTMLDivElement>(null);
@@ -266,6 +266,27 @@ export default function IntelligenceAssistant() {
         </div>
       ) : null}
       {report === "sent" ? <p className="mt-1 text-center text-xs" role="status">Thanks. Your report was recorded against this answer only.</p> : null}
+      {/* Conversation-memory consent: an optional "Functional & Preferences"
+          choice under the Group Cookie Consent Standard. Opt-in, deny-by-default,
+          equal prominence for both choices, and withdrawable at any time. */}
+      {chatting && memory === "unset" ? (
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl bg-white/70 px-3 py-2 text-xs text-taxxon-graphite/80 ring-1 ring-black/5">
+          <span>Remember this conversation on this device so you can return to it?</span>
+          <span className="flex gap-2">
+            <button type="button" onClick={() => chooseMemory(true)} className={`${chip} min-h-8 px-3 py-1 text-xs`}>Remember</button>
+            <button type="button" onClick={() => chooseMemory(false)} className={`${chip} min-h-8 px-3 py-1 text-xs`}>No thanks</button>
+          </span>
+          {privacy ? <a href={privacy.url} className={`font-semibold text-taxxon-aubergine underline ${focusRing}`}>Privacy</a> : null}
+        </div>
+      ) : null}
+      {memory !== "unset" ? (
+        <p className="mt-1.5 text-center text-xs text-taxxon-graphite/70">
+          Conversation memory is {memory === "granted" ? "on" : "off"}.{" "}
+          <button type="button" onClick={() => chooseMemory(memory !== "granted")} className={`font-semibold text-taxxon-aubergine underline ${focusRing}`}>
+            {memory === "granted" ? "Turn off and forget" : "Turn on"}
+          </button>
+        </p>
+      ) : null}
     </>
   );
 
