@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter, JetBrains_Mono, Manrope, Roboto_Mono, Sora } from "next/font/google";
+import { DM_Sans, Figtree, Inter, JetBrains_Mono, Manrope, Roboto_Mono, Sora } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SiteChrome from "@/components/layout/SiteChrome";
@@ -25,6 +25,11 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
+const figtree = Figtree({
+  variable: "--font-figtree-next",
+  subsets: ["latin"],
+});
+
 const manrope = Manrope({
   variable: "--font-manrope-next",
   subsets: ["latin"],
@@ -43,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} ${dmSans.variable} ${robotoMono.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${sora.variable} ${dmSans.variable} ${figtree.variable} ${robotoMono.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-[color:var(--foreground)]">
         <SiteChrome header={<Header />} footer={<Footer />}>
           {children}

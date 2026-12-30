@@ -40,6 +40,19 @@
   --color-menu-line: #e8e4ec;
   --color-menu-surface: #f3eef7;
 
+  /* Main navigation design tokens */
+  --color-nav-bar: #2e0b43;
+  --color-nav-title: #1f0a33;
+  --color-nav-heading: #3a1160;
+  --color-nav-accent: #c2470f;
+  --color-nav-line: #ece6ee;
+  --color-nav-panel: #fdfcfd;
+  --color-nav-highlight: #ffece4;
+  --color-nav-pending: #6b6272;
+  --color-nav-badge: #cfc6d4;
+  --color-nav-cta-from: #c8500c;
+  --color-nav-cta-to: #ad3f06;
+
   /* Home page body text */
   --color-body: #535054;
   --color-body-strong: #3a363c;
@@ -104,6 +117,17 @@
   --color-menu-accent: var(--color-menu-accent);
   --color-menu-line: var(--color-menu-line);
   --color-menu-surface: var(--color-menu-surface);
+  --color-nav-bar: var(--color-nav-bar);
+  --color-nav-title: var(--color-nav-title);
+  --color-nav-heading: var(--color-nav-heading);
+  --color-nav-accent: var(--color-nav-accent);
+  --color-nav-line: var(--color-nav-line);
+  --color-nav-panel: var(--color-nav-panel);
+  --color-nav-highlight: var(--color-nav-highlight);
+  --color-nav-pending: var(--color-nav-pending);
+  --color-nav-badge: var(--color-nav-badge);
+  --color-nav-cta-from: var(--color-nav-cta-from);
+  --color-nav-cta-to: var(--color-nav-cta-to);
   --color-body: var(--color-body);
   --color-body-strong: var(--color-body-strong);
   --color-deep: var(--color-deep);
@@ -137,6 +161,7 @@
   --font-manrope: var(--font-manrope-next);
   --font-jetbrains: var(--font-jetbrains-mono-next);
   --font-dm-sans: var(--font-dm-sans-next);
+  --font-figtree: var(--font-figtree-next);
   --font-mono: var(--font-roboto-mono-next);
   --font-tiro: "Tiro Gurmukhi", Georgia, serif;
 }
