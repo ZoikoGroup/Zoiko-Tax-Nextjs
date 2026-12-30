@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import TaxxonWidget from "@/components/taxxon/TaxxonWidget";
 
-// Full-screen routes (e.g. sign-in) render without the marketing header and footer.
-const BARE_ROUTES = ["/sign-in"];
+// Full-screen routes (e.g. sign-in, login) render without the marketing header and footer.
+const BARE_ROUTES = ["/sign-in", "/login"];
 // The full-page assistant is the chat itself, so it needs no floating launcher.
 const NO_LAUNCHER_ROUTES = ["/intelligence"];
 
