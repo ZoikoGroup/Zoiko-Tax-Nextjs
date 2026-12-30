@@ -16,11 +16,14 @@ const menuId = (label: string) => `nav-menu-${label.toLowerCase()}`;
 // Grace period so the pointer can travel from a trigger down into its panel.
 const CLOSE_DELAY_MS = 150;
 
-// Main dropdown widths, by number of columns.
-const panelWidth = (menu: NavMenu) => (menu.sections.length > 3 ? 1140 : 900);
-// Company / Support dropdowns: fixed width, pointer three quarters of the way along.
-const UTILITY_PANEL_WIDTH = 268;
-const UTILITY_ARROW_LEFT = 202;
+const allMenus = [...megaMenus, ...utilityMenus];
+
+// Main dropdown widths, sized by number of columns (~300px per column).
+const panelWidth = (menu: NavMenu) => {
+  if (menu.sections.length > 3) return 1140;
+  if (menu.sections.length > 1) return 900;
+  return 336;
+};
 
 type PanelPosition = { left: number; width: number; arrowLeft: number };
 
@@ -57,14 +60,9 @@ export default function Header() {
     setIsMenuOpen(false);
   };
 
-  const openUtilityMenu = (label: string) => {
-    cancelClose();
-    setOpenMenu(label);
-  };
-
   // Centre the panel under its trigger, kept between the start of the nav and
   // the right edge of the header content.
-  const openMegaMenu = (menu: NavMenu, event: MouseEvent<HTMLButtonElement>) => {
+  const openMenuPanel = (menu: NavMenu, event: MouseEvent<HTMLButtonElement>) => {
     cancelClose();
     if (!rowRef.current || !navRef.current) return;
     const trigger = event.currentTarget.getBoundingClientRect();
@@ -106,7 +104,7 @@ export default function Header() {
 
   useEffect(() => cancelClose, []);
 
-  const activeMegaMenu = megaMenus.find((menu) => menu.label === openMenu);
+  const activeMegaMenu = allMenus.find((menu) => menu.label === openMenu);
 
   return (
     // On desktop the utility bar (41px) scrolls away and the 81px main row stays
@@ -121,51 +119,6 @@ export default function Header() {
           <p className="text-base">Global Telecom Tax &amp; Regulatory Platform</p>
 
           <div className="flex items-center gap-3.5 text-[15px]">
-            {utilityMenus.map((menu) => {
-              const isOpen = openMenu === menu.label;
-              return (
-                <div key={menu.label} className="flex items-center gap-3.5">
-                  <div className="relative" onMouseLeave={scheduleClose}>
-                    <button
-                      id={`${menuId(menu.label)}-trigger`}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={menuId(menu.label)}
-                      onMouseEnter={() => openUtilityMenu(menu.label)}
-                      onClick={() => openUtilityMenu(menu.label)}
-                      className={`flex h-8 items-center gap-2 rounded-md px-2 transition-colors ${
-                        isOpen ? "bg-white/15" : "hover:bg-white/15"
-                      }`}
-                    >
-                      {menu.label}
-                      <ChevronDown
-                        aria-hidden
-                        className={`size-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                        strokeWidth={2.5}
-                      />
-                    </button>
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          {...panelMotion}
-                          onMouseEnter={cancelClose}
-                          style={{ width: UTILITY_PANEL_WIDTH, marginLeft: -UTILITY_ARROW_LEFT }}
-                          className="absolute left-1/2 top-full pt-3.5"
-                        >
-                          <MenuPanel
-                            menu={menu}
-                            id={menuId(menu.label)}
-                            arrowLeft={UTILITY_ARROW_LEFT}
-                            onNavigate={closeAll}
-                          />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                  <span aria-hidden className="h-3.5 w-px bg-white/40" />
-                </div>
-              );
-            })}
             <Link href="/system-status" className="px-2 hover:underline">
               System Status
             </Link>
@@ -175,7 +128,7 @@ export default function Header() {
               EN-US
             </span>
             <span aria-hidden className="h-3.5 w-px bg-white/40" />
-            <Link href="/sign-in" className="flex items-center gap-1.5 px-2 hover:underline">
+            <Link href="/sign-in" className="flex items-center gap-1.5 pl-2 hover:underline">
               <UserRound aria-hidden className="size-4" strokeWidth={1.75} />
               Sign In
             </Link>
@@ -191,10 +144,10 @@ export default function Header() {
           <nav
             ref={navRef}
             aria-label="Main"
-            className="hidden h-full items-center xl:flex 2xl:gap-2"
+            className="hidden h-full items-center xl:flex 2xl:gap-1"
             onMouseLeave={scheduleClose}
           >
-            {megaMenus.map((menu) => {
+            {allMenus.map((menu) => {
               const isOpen = openMenu === menu.label;
               return (
                 <button
@@ -203,9 +156,9 @@ export default function Header() {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={menuId(menu.label)}
-                  onMouseEnter={(event) => openMegaMenu(menu, event)}
-                  onClick={(event) => openMegaMenu(menu, event)}
-                  className={`flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[15px] font-bold transition-colors 2xl:px-3.5 2xl:text-base ${
+                  onMouseEnter={(event) => openMenuPanel(menu, event)}
+                  onClick={(event) => openMenuPanel(menu, event)}
+                  className={`flex h-10 items-center gap-1 whitespace-nowrap rounded-lg px-1.5 text-[13.5px] font-bold transition-colors min-[1400px]:gap-1.5 min-[1400px]:px-2.5 min-[1400px]:text-[15px] 2xl:px-3 2xl:text-base ${
                     isOpen ? "bg-nav-highlight text-nav-accent" : "text-nav-title hover:text-nav-accent"
                   }`}
                 >
