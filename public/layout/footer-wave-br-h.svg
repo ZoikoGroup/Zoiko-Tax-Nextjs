@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="435" height="69" viewBox="0 0 435 69" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="h" d="M0 69C95 17 175 0 250 0C310 0 380 12 435 24L295 69H0Z" fill="url(#paint0_linear_0_45)"/>
+<defs>
+<linearGradient id="paint0_linear_0_45" x1="0" y1="0" x2="435" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4A0F9A" stop-opacity="0"/>
+<stop offset="1" stop-color="#6A10D0" stop-opacity="0.75"/>
+</linearGradient>
+</defs>
+</svg>

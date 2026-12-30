@@ -12,12 +12,21 @@ export type SocialLink = {
   label: string;
   href: string;
   icon: string;
+  width: number;
+  height: number;
 };
 
 export type Office = {
   title: string;
   lines: string[];
-  phone: string;
+  phone?: string;
+};
+
+export type TrustNote = {
+  title: string;
+  body: string;
+  icon: string;
+  iconSize: number;
 };
 
 /** Footer labels that have a built page; anything not listed links to "#". */
@@ -50,6 +59,7 @@ const PAGE_HREFS: Record<string, string> = {
   "MVNEs & MVNAs": "/mvne-mvna",
   "Voice, VoIP & SIP": "/voice-voip-sip",
   "UCaaS & CPaaS": "/ucaas-ccaas-cpaas",
+  "UCaaS & CCaaS": "/ucaas-ccaas-cpaas",
   "Broadband & Fixed Wireless": "/broadband-fixed-wireless",
   "IoT & Satellite": "/iot-m2m-satellite",
   "Technology Leaders": "/technology-leaders",
@@ -120,10 +130,10 @@ export const footerColumns: FooterColumn[] = [
     title: "Telecom Solutions",
     links: links(
       "MNOs",
-      "MVNO",
-      "MVNE & MVNAs",
+      "MVNOs",
+      "MVNEs & MVNAs",
       "Voice, VoIP & SIP",
-      "UCaaS & CPaaS",
+      "UCaaS & CCaaS",
       "Broadband & Fixed Wireless",
       "IoT & Satellite",
     ),
@@ -199,43 +209,60 @@ export const footerColumns: FooterColumn[] = [
     links: links("Customer Support", "Documentation", "System Status", "Community Forum"),
   },
   {
-    title: "Offices & Connect",
+    title: "Offices & Contact",
     links: links("Sales Inquiry", "Technical Support", "Partnerships", "General Contact"),
   },
 ];
 
 export const offices: Office[] = [
   {
-    title: "Global Headquarters",
-    lines: ["Sacramento, California", "United States"],
-    phone: "1-800-484-5574",
+    title: "Global Headquarter",
+    lines: ["Sacramento, California", "United States, Suite R"],
   },
   {
-    title: "European Headquarters",
-    lines: ["London W1W 5PF", "United Kingdom"],
-    phone: "+44 20 7164 6399",
+    title: "European Headquarter",
+    lines: ["167–169 Great Portland", "Street 5th Floor London W1W 5PF", "United Kingdom"],
+  },
+  {
+    title: "Pan African Headquarter",
+    lines: ["9th Floor 5th Street Sandhurst,", "Sandton Johannesburg, Gauteng", "2196 South Africa"],
+  },
+  {
+    title: "Pan Asian Headquarters",
+    lines: [
+      "No. 17, 2nd Floor 7th Main Road, II",
+      "Stage Hoysala Nagar, Indiranagar",
+      "Bengaluru North, Bengaluru",
+      "Karnataka 560038, India",
+    ],
   },
 ];
 
 export const socialLinks: SocialLink[] = [
-  { label: "LinkedIn", href: "#", icon: "/layout/linkedin.svg" },
-  { label: "YouTube", href: "#", icon: "/layout/youtube.svg" },
-  { label: "X", href: "#", icon: "/layout/x.svg" },
-  { label: "GitHub", href: "#", icon: "/layout/github.svg" },
+  { label: "LinkedIn", href: "#", icon: "/layout/footer-icon-linkedin.svg", width: 24, height: 24 },
+  { label: "YouTube", href: "#", icon: "/layout/footer-icon-youtube.svg", width: 25, height: 25 },
+  { label: "X", href: "#", icon: "/layout/footer-icon-x.svg", width: 21, height: 21 },
+  { label: "Instagram", href: "#", icon: "/layout/footer-icon-instagram.svg", width: 23, height: 23 },
 ];
 
-export const trustNotes = [
+export const trustNotes: TrustNote[] = [
   {
     title: "Coverage Truth",
-    body: "ZoikoTax is architected globally but capability is activated through governed country and regulatory packs. Not all services are available everywhere. Current availability is shown in the Coverage portal.",
+    body: "ZoikoTax is engineered globally but capability is activated through governed country and regulatory packs. Not all services are available everywhere. Current availability is shown in the Coverage portal.",
+    icon: "/layout/footer-icon-coverage.svg",
+    iconSize: 46,
   },
   {
     title: "Professional Advice",
     body: "ZoikoTax is not a substitute for legal, tax, accounting or regulatory advice. Consult qualified professionals for your specific situation. All determinations are subject to your review and approval.",
+    icon: "/layout/footer-icon-advice.svg",
+    iconSize: 50,
   },
   {
     title: "AI Authority",
-    body: "AI assists with research, extraction, and explanation. Authoritative fiscal outcomes are determined by governed rules, not autonomous AI. Approval and responsibility remain with you.",
+    body: "AI assists with research, extraction and explanation. Automation, fiscal outcomes and decisions are governed by rules, not autonomous AI. Approval and responsibility remain with you.",
+    icon: "/layout/footer-icon-ai.svg",
+    iconSize: 48,
   },
 ];
 
